@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Souren Master Shoe Repair — Sunnyvale, CA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset & Tokens ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --espresso:   #2B1D14;
+      --espresso-mid: #3D2B1F;
+      --cream:      #F5EDE0;
+      --cream-dark: #E8D9C5;
+      --saddle:     #B8773F;
+      --brass:      #8B6914;
+      --brass-light: #C8A020;
+      --ink:        #2B1D14;
+      --stamp-red:  #8B2020;
+
+      --font-stamp: 'Special Elite', 'Courier Prime', monospace;
+      --font-body:  'Libre Franklin', 'Work Sans', system-ui, sans-serif;
+      --font-mono:  'Courier Prime', 'Courier New', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--espresso);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── Leather grain texture (CSS only) ─── */
+    .leather-bg {
+      background-color: var(--espresso);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(
+          87deg,
+          transparent,
+          transparent 4px,
+          rgba(255,255,255,0.012) 4px,
+          rgba(255,255,255,0.012) 5px
+        ),
+        repeating-linear-gradient(
+          3deg,
+          transparent,
+          transparent 6px,
+          rgba(0,0,0,0.06) 6px,
+          rgba(0,0,0,0.06) 7px
+        ),
+        radial-gradient(ellipse at 30% 60%, #3D2418 0%, var(--espresso) 70%);
+    }
+
+    /* ─── Paper grain texture (for light sections) ─── */
+    .paper-bg {
+      background-color: var(--cream);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.07'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, #F8F0E3 0%, var(--cream) 50%, #EDE0CF 100%);
+      color: var(--ink);
+    }
+
+    /* ─── Section spacing ─── */
+    .section { padding: 5rem 1.5rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* ─── Stitched border utility ─── */
+    .stitched {
+      border: 2px dashed var(--saddle);
+      border-radius: 2px;
+      box-shadow: 0 0 0 6px rgba(184,119,63,0.12), inset 0 0 0 4px rgba(184,119,63,0.06);
+    }
+
+    /* ─── Stamp heading style ─── */
+    .stamp-heading {
+      font-family: var(--font-stamp);
+      letter-spacing: 0.06em;
+    }
+
+    /* ════════════════════════════════════════════
+       1. WORKBENCH HERO
+    ════════════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 1.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Worn edge at bottom */
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.3));
+      pointer-events: none;
+    }
+
+    /* Subtle stitched border around the whole workbench */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border: 1px dashed rgba(184,119,63,0.25);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-wordmark {
+      font-family: var(--font-stamp);
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+      /* stamped/inked look */
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.4), -1px -1px 0 rgba(0,0,0,0.2);
+    }
+
+    .hero-sub {
+      font-family: var(--font-stamp);
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      color: var(--saddle);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--cream-dark);
+      max-width: 520px;
+      line-height: 1.55;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-tagline strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--saddle);
+      color: var(--espresso);
+      font-family: var(--font-stamp);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      padding: 0.75rem 2rem;
+      text-decoration: none;
+      border: 2px solid var(--brass);
+      transition: background 0.2s, color 0.2s;
+    }
+    .hero-cta:hover { background: var(--cream); color: var(--espresso); }
+
+    /* ── Hero scatter: photo placeholders ── */
+    .hero-scatter {
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 50%;
+      pointer-events: none;
+    }
+
+    /* Individual scattered photo slots */
+    .scatter-slot {
+      position: absolute;
+      border: 2px solid rgba(184,119,63,0.5);
+      background: rgba(43,29,20,0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.75rem;
+      pointer-events: all;
+      /* photo-ready: background-image will go here */
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    /* Tape strip decoration on each scatter photo */
+    .scatter-slot::before {
+      content: '';
+      position: absolute;
+      top: -6px; left: 50%;
+      transform: translateX(-50%);
+      width: 48px; height: 14px;
+      background: rgba(245,237,224,0.25);
+      border: 1px solid rgba(184,119,63,0.3);
+    }
+
+    .scatter-caption {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: rgba(245,237,224,0.55);
+      line-height: 1.4;
+      /* caption hides when real photo is loaded via CSS */
+    }
+
+    /* Specific scatter positions & rotations */
+    [data-image-slot="hero-boot"] {
+      width: clamp(180px, 22vw, 260px);
+      height: clamp(220px, 28vw, 320px);
+      top: 8%; right: 5%;
+      transform: rotate(3deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    [data-image-slot="hero-tool"] {
+      width: clamp(150px, 18vw, 210px);
+      height: clamp(170px, 22vw, 260px);
+      top: 48%; right: 28%;
+      transform: rotate(-5deg) translateY(-50%);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    [data-image-slot="hero-leather"] {
+      width: clamp(160px, 20vw, 240px);
+      height: clamp(130px, 16vw, 190px);
+      bottom: 10%; right: 4%;
+      transform: rotate(2deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    [data-image-slot="hero-hands"] {
+      width: clamp(160px, 20vw, 240px);
+      height: clamp(140px, 18vw, 210px);
+      top: 14%; right: 38%;
+      transform: rotate(-3deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Scatter hover — lift like picking up an item from the bench */
+    [data-image-slot="hero-boot"]:hover    { transform: rotate(1deg) translateY(-10px); z-index: 10; box-shadow: 0 18px 40px rgba(0,0,0,0.65); }
+    [data-image-slot="hero-tool"]:hover    { transform: rotate(-2.5deg) translateY(-10px) translateX(2px); z-index: 10; box-shadow: 0 18px 40px rgba(0,0,0,0.65); }
+    [data-image-slot="hero-leather"]:hover { transform: rotate(0.5deg) translateY(-10px); z-index: 10; box-shadow: 0 18px 40px rgba(0,0,0,0.65); }
+    [data-image-slot="hero-hands"]:hover   { transform: rotate(-1deg) translateY(-10px); z-index: 10; box-shadow: 0 18px 40px rgba(0,0,0,0.65); }
+
+    /* ════════════════════════════════════════════
+       2. FROM THE BENCH — corkboard photo gallery
+    ════════════════════════════════════════════ */
+    #gallery {
+      background-color: #1A1008;
+      background-image:
+        /* corkboard peg-board dot pattern */
+        radial-gradient(circle, rgba(90,60,30,0.4) 1px, transparent 1px),
+        /* cork texture */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.4' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.12'/%3E%3C/svg%3E"),
+        linear-gradient(160deg, #2A1C0E 0%, #1A1008 60%, #221508 100%);
+      background-size: 28px 28px, 200px 200px, cover;
+      padding: 5rem 1.5rem;
+    }
+
+    .gallery-heading {
+      font-family: var(--font-stamp);
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .gallery-sub {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: rgba(245,237,224,0.55);
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    /* Irregular corkboard grid */
+    .corkboard {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .pin-photo {
+      position: relative;
+      border: 3px solid rgba(245,237,224,0.12);
+      background: rgba(43,29,20,0.6);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      min-height: 160px;
+      overflow: visible;
+    }
+
+    /* Thumbtack / pushpin */
+    .pin-photo::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass));
+      border: 1px solid #5A4010;
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .pin-caption {
+      width: 100%;
+      background: rgba(0,0,0,0.6);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: rgba(245,237,224,0.6);
+      padding: 0.4rem 0.5rem;
+      line-height: 1.3;
+    }
+
+    /* Grid placement — irregular, not a clean grid */
+    [data-image-slot="bench-exterior"]   { grid-column: 1 / 6;  grid-row: 1; min-height: 200px; transform: rotate(-1deg); }
+    [data-image-slot="bench-interior"]   { grid-column: 6 / 13; grid-row: 1; min-height: 200px; transform: rotate(1.5deg); }
+    [data-image-slot="bench-souren"]     { grid-column: 1 / 5;  grid-row: 2; min-height: 240px; transform: rotate(2deg); }
+    [data-image-slot="bench-before"]     { grid-column: 5 / 9;  grid-row: 2; min-height: 180px; transform: rotate(-1.5deg); }
+    [data-image-slot="bench-after"]      { grid-column: 9 / 13; grid-row: 2; min-height: 180px; transform: rotate(1deg); }
+    [data-image-slot="bench-bag"]        { grid-column: 1 / 7;  grid-row: 3; min-height: 200px; transform: rotate(-0.5deg); }
+    [data-image-slot="bench-boot"]       { grid-column: 7 / 10; grid-row: 3; min-height: 200px; transform: rotate(2.5deg); }
+    [data-image-slot="bench-products"]   { grid-column: 10 / 13; grid-row: 3; min-height: 200px; transform: rotate(-2deg); }
+    [data-image-slot="bench-shop-door"]  { grid-column: 1 / 5;  grid-row: 4; min-height: 200px; transform: rotate(1deg); }
+    [data-image-slot="bench-belts"]      { grid-column: 5 / 9;  grid-row: 4; min-height: 200px; transform: rotate(-0.5deg); }
+    [data-image-slot="bench-buckle"]     { grid-column: 9 / 13; grid-row: 4; min-height: 200px; transform: rotate(1.5deg); }
+    [data-image-slot="bench-moreheels"]  { grid-column: 3 / 10; grid-row: 5; min-height: 220px; transform: rotate(-1deg); }
+
+    /* ════════════════════════════════════════════
+       3. DROP-OFF SLIP — services as repair ticket
+    ════════════════════════════════════════════ */
+    #services {
+      background-color: var(--espresso-mid);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 27px,
+          rgba(184,119,63,0.08) 27px,
+          rgba(184,119,63,0.08) 28px
+        );
+      padding: 5rem 1.5rem;
+    }
+
+    .ticket-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Tear at the top — like a perforated receipt */
+    .ticket-wrapper::before {
+      content: '';
+      display: block;
+      height: 18px;
+      background:
+        radial-gradient(circle at 50% 100%, var(--espresso-mid) 8px, transparent 8px),
+        repeating-radial-gradient(circle at 0 50%, transparent 0, transparent 7px, var(--espresso-mid) 7px, var(--espresso-mid) 8px);
+      background-size: 16px 18px;
+      background-color: var(--cream);
+      margin-bottom: 0;
+    }
+
+    .ticket {
+      background-color: var(--cream);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #FDFAF4 0%, var(--cream) 40%, #EDE0CF 100%);
+      color: var(--ink);
+      padding: 2.5rem 2.5rem 3rem;
+      position: relative;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.25), 8px 8px 0 rgba(0,0,0,0.1);
+    }
+
+    /* Red vertical line — carbon copy left margin */
+    .ticket::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 3.5rem;
+      width: 2px;
+      background: rgba(139,32,32,0.35);
+    }
+
+    .ticket-header {
+      margin-left: 2rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 2px solid var(--brass);
+    }
+
+    .ticket-shop-name {
+      font-family: var(--font-stamp);
+      font-size: 1.3rem;
+      color: var(--espresso);
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+    }
+
+    .ticket-address {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: rgba(43,29,20,0.55);
+      margin-top: 0.3rem;
+    }
+
+    .ticket-form-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(43,29,20,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.25rem;
+      margin-left: 2rem;
+      display: block;
+    }
+
+    .ticket-title {
+      font-family: var(--font-stamp);
+      font-size: 1.6rem;
+      color: var(--espresso);
+      margin: 0 0 0.25rem 2rem;
+    }
+
+    .ticket-intro {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: rgba(43,29,20,0.65);
+      margin: 0 0 1.5rem 2rem;
+    }
+
+    /* The itemized list */
+    .ticket-items {
+      list-style: none;
+      font-family: var(--font-mono);
+      margin-left: 2rem;
+    }
+
+    .ticket-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(43,29,20,0.08);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .ticket-items li:last-child { border-bottom: none; }
+
+    /* Hand-stamped checkbox */
+    .check-box {
+      flex-shrink: 0;
+      width: 16px; height: 16px;
+      border: 1.5px solid var(--brass);
+      background: rgba(139,105,20,0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--stamp-red);
+      font-family: var(--font-stamp);
+    }
+
+    .item-label {
+      flex: 1;
+      color: var(--espresso);
+    }
+
+    .item-note {
+      font-size: 0.75rem;
+      color: rgba(43,29,20,0.5);
+      font-style: italic;
+    }
+
+    .ticket-footer-note {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(43,29,20,0.5);
+      margin: 1.5rem 0 0 2rem;
+      line-height: 1.5;
+      border-top: 1px dashed var(--brass);
+      padding-top: 1rem;
+    }
+
+    /* Tear at the bottom */
+    .ticket-wrapper::after {
+      content: '';
+      display: block;
+      height: 18px;
+      background:
+        radial-gradient(circle at 50% 0%, var(--espresso-mid) 8px, transparent 8px),
+        repeating-radial-gradient(circle at 0 50%, transparent 0, transparent 7px, var(--espresso-mid) 7px, var(--espresso-mid) 8px);
+      background-size: 16px 18px;
+      background-color: var(--cream);
+    }
+
+    /* ════════════════════════════════════════════
+       4. WHAT PEOPLE BRING HIM — claim-tag reviews
+    ════════════════════════════════════════════ */
+    #reviews {
+      padding: 5rem 1.5rem 6rem;
+      background: var(--espresso);
+      position: relative;
+    }
+
+    #reviews .container {
+      position: relative;
+    }
+
+    .reviews-heading {
+      font-family: var(--font-stamp);
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+
+    .reviews-sub {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--saddle);
+      margin-bottom: 3.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Stack of claim tags */
+    .tag-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .claim-tag {
+      background-color: var(--cream);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      color: var(--ink);
+      padding: 1.25rem 1.25rem 1.5rem;
+      position: relative;
+      /* paper drop shadow for stacked look */
+      box-shadow:
+        2px 2px 0 rgba(0,0,0,0.12),
+        4px 4px 0 rgba(0,0,0,0.07),
+        6px 6px 0 rgba(0,0,0,0.04);
+    }
+
+    /* Punch hole */
+    .claim-tag::before {
+      content: '';
+      position: absolute;
+      top: 1.1rem; right: 1.1rem;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--espresso);
+      border: 2px solid rgba(184,119,63,0.4);
+      box-shadow: inset 0 0 0 3px rgba(0,0,0,0.3);
+    }
+
+    /* Torn left edge using clip-path */
+    .claim-tag::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 8px;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--cream) 0px,
+        var(--cream) 4px,
+        rgba(43,29,20,0.07) 4px,
+        rgba(43,29,20,0.07) 5px
+      );
+      clip-path: polygon(
+        0 0%, 100% 2%, 80% 5%, 100% 8%, 60% 12%, 100% 16%, 70% 20%,
+        100% 25%, 50% 28%, 100% 32%, 80% 36%, 100% 40%, 65% 44%,
+        100% 48%, 75% 52%, 100% 56%, 55% 60%, 100% 65%, 85% 69%,
+        100% 73%, 70% 78%, 100% 82%, 60% 86%, 100% 90%, 80% 94%, 100% 98%, 0 100%
+      );
+    }
+
+    /* Sway from the punch hole — each tag on its own period and phase */
+    .claim-tag {
+      --rot: 0deg;
+      transform-origin: top right;
+      animation: tag-sway 5s ease-in-out infinite alternate;
+    }
+    .claim-tag:nth-child(1) { --rot: -0.9deg; animation-duration: 5.2s; animation-delay:  0s; }
+    .claim-tag:nth-child(2) { --rot:  0.6deg; animation-duration: 6.1s; animation-delay: -2.0s; }
+    .claim-tag:nth-child(3) { --rot: -1.3deg; animation-duration: 4.8s; animation-delay: -1.1s; }
+    .claim-tag:nth-child(4) { --rot:  1.1deg; animation-duration: 5.7s; animation-delay: -3.2s; }
+    .claim-tag:nth-child(5) { --rot: -0.5deg; animation-duration: 6.3s; animation-delay: -1.6s; }
+    .claim-tag:nth-child(6) { --rot:  0.8deg; animation-duration: 5.4s; animation-delay: -2.7s; }
+    .claim-tag:nth-child(7) { --rot: -1.1deg; animation-duration: 4.9s; animation-delay: -0.4s; }
+    .claim-tag:nth-child(8) { --rot:  0.7deg; animation-duration: 6.0s; animation-delay: -3.5s; }
+
+    @keyframes tag-sway {
+      from { transform: rotate(calc(var(--rot) - 1.1deg)); }
+      to   { transform: rotate(calc(var(--rot) + 1.1deg)); }
+    }
+
+    .tag-number {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: rgba(43,29,20,0.35);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--saddle);
+    }
+
+    .tag-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 0.8rem;
+      padding-left: 0.75rem;
+    }
+
+    /* Hand-stamp style stars using SVG inline */
+    .tag-star {
+      width: 14px; height: 14px;
+      fill: var(--stamp-red);
+      opacity: 0.85;
+    }
+
+    .tag-review {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink);
+      padding-left: 0.75rem;
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .tag-item {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(43,29,20,0.5);
+      padding-left: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-top: 1px dashed rgba(43,29,20,0.2);
+      padding-top: 0.6rem;
+    }
+
+    .tag-reviewer {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(43,29,20,0.4);
+      padding-left: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .yelp-note {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(245,237,224,0.4);
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    .yelp-note a {
+      color: var(--saddle);
+      text-decoration: none;
+    }
+
+    /* ════════════════════════════════════════════
+       5. THE SHOP — hours + location + payment
+    ════════════════════════════════════════════ */
+    #shop {
+      background-color: #1E1309;
+      background-image:
+        radial-gradient(ellipse at 70% 30%, rgba(139,105,20,0.06) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+      padding: 5rem 1.5rem;
+    }
+
+    .shop-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .shop-section-label {
+      font-family: var(--font-stamp);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--saddle);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Window-sign hours graphic ── */
+    .hours-sign {
+      border: 3px solid var(--brass);
+      background: #1A0E06;
+      padding: 1.5rem;
+      position: relative;
+      max-width: 320px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.4), inset 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    /* Sign "chain" hooks at top */
+    .hours-sign::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      width: 60px; height: 12px;
+      border-top: 3px solid var(--brass);
+      border-left: 3px solid var(--brass);
+      border-right: 3px solid var(--brass);
+      border-bottom: none;
+    }
+
+    .sign-title {
+      font-family: var(--font-stamp);
+      font-size: 1rem;
+      color: var(--saddle);
+      text-align: center;
+      letter-spacing: 0.12em;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(184,119,63,0.3);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.4rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(184,119,63,0.08);
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+
+    .hours-day { color: var(--cream-dark); }
+    .hours-time { color: var(--saddle); }
+
+    /* Closed days — visually struck */
+    .hours-row.closed .hours-day {
+      color: rgba(245,237,224,0.3);
+      text-decoration: line-through;
+      text-decoration-color: var(--stamp-red);
+      text-decoration-thickness: 2px;
+    }
+    .hours-row.closed .hours-time {
+      font-family: var(--font-stamp);
+      font-size: 0.75rem;
+      color: var(--stamp-red);
+      opacity: 0.7;
+      letter-spacing: 0.08em;
+    }
+
+    .sign-open-badge {
+      display: inline-block;
+      background: var(--saddle);
+      color: var(--espresso);
+      font-family: var(--font-stamp);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      letter-spacing: 0.1em;
+      margin-top: 1rem;
+    }
+
+    /* Location side */
+    .location-block { }
+
+    .location-address {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--cream-dark);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Map placeholder */
+    .map-placeholder {
+      border: 2px dashed rgba(184,119,63,0.4);
+      background: rgba(43,29,20,0.5);
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .map-placeholder::before {
+      /* crosshair pin */
+      content: '';
+      width: 20px; height: 20px;
+      border: 2px solid var(--saddle);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: rgba(184,119,63,0.3);
+    }
+
+    .map-caption {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(245,237,224,0.4);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Payment methods */
+    .payment-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .payment-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--saddle);
+      border: 1px solid rgba(184,119,63,0.35);
+      padding: 0.25rem 0.6rem;
+      letter-spacing: 0.05em;
+      background: rgba(43,29,20,0.6);
+    }
+
+    /* ════════════════════════════════════════════
+       6. FOOTER
+    ════════════════════════════════════════════ */
+    footer {
+      background: #140C06;
+      color: rgba(245,237,224,0.45);
+      padding: 3rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .footer-name {
+      font-family: var(--font-stamp);
+      font-size: 1.1rem;
+      color: rgba(245,237,224,0.7);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    footer a { color: var(--saddle); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(184,119,63,0.15);
+      margin: 2rem 0 1rem;
+    }
+
+    .footer-small {
+      max-width: 960px;
+      margin: 0 auto;
+      font-size: 0.7rem;
+      color: rgba(245,237,224,0.25);
+    }
+
+    /* ════════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════════ */
+    @media (max-width: 700px) {
+      .hero-scatter { display: none; } /* scatter behind text on mobile; could also restructure */
+
+      .corkboard {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      [data-image-slot="bench-exterior"],
+      [data-image-slot="bench-interior"],
+      [data-image-slot="bench-souren"],
+      [data-image-slot="bench-before"],
+      [data-image-slot="bench-after"],
+      [data-image-slot="bench-bag"],
+      [data-image-slot="bench-boot"],
+      [data-image-slot="bench-products"],
+      [data-image-slot="bench-shop-door"],
+      [data-image-slot="bench-belts"],
+      [data-image-slot="bench-buckle"],
+      [data-image-slot="bench-moreheels"] {
+        grid-column: auto;
+        grid-row: auto;
+        transform: none;
+        min-height: 140px;
+      }
+
+      .shop-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .ticket { padding: 1.5rem 1.25rem 2rem; }
+      .ticket::before { left: 2.5rem; }
+      .ticket-header,
+      .ticket-title,
+      .ticket-form-label,
+      .ticket-intro,
+      .ticket-items,
+      .ticket-footer-note { margin-left: 1rem; }
+
+      [data-image-slot="hero-boot"],
+      [data-image-slot="hero-tool"],
+      [data-image-slot="hero-leather"],
+      [data-image-slot="hero-hands"] { display: none; }
+    }
+
+    /* On mobile show scatter below the text instead */
+    @media (max-width: 700px) {
+      .hero-scatter-mobile {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .hero-scatter-mobile .scatter-slot {
+        position: static;
+        transform: none;
+        width: 100%;
+        height: 200px;
+      }
+      .hero-scatter-mobile .scatter-slot::before { display: none; }
+    }
+
+    @media (min-width: 701px) {
+      .hero-scatter-mobile { display: none; }
+    }
+
+    /* Hide caption text once a real photo is loaded */
+    .has-photo .scatter-caption,
+    .has-photo .pin-caption { display: none; }
+
+    /* ── Gallery settle-on-scroll ── */
+    /* Start hidden/offset; JS adds .settled when entering viewport */
+    .pin-photo {
+      translate: 0 -28px;
+      opacity: 0;
+      transition: opacity 0.55s ease, translate 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .pin-photo.settled {
+      translate: 0 0;
+      opacity: 1;
+    }
+
+    /* Respect reduced-motion: skip animations entirely */
+    @media (prefers-reduced-motion: reduce) {
+      .claim-tag { animation: none !important; }
+      .pin-photo { translate: 0 0 !important; opacity: 1 !important; transition: none !important; }
+      .scatter-slot { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     1. WORKBENCH HERO
+══════════════════════════════════════════ -->
+<section id="hero" class="leather-bg">
+  <div class="hero-inner">
+    <div class="hero-wordmark">Souren Master<br>Shoe Repair</div>
+    <div class="hero-sub">165 S Murphy Ave, Sunnyvale · Est. 2002</div>
+    <p class="hero-tagline">
+      Bring it in. <strong>If it's leather, Souren can probably fix it.</strong><br>
+      Shoes, boots, bags, luggage, belts — twenty-four years on Murphy Ave.
+    </p>
+    <a href="#shop" class="hero-cta">Hours &amp; Location</a>
+
+    <!-- Mobile scatter (shown below text on small screens) -->
+    <div class="hero-scatter-mobile">
+      <div class="scatter-slot has-photo" data-image-slot="hero-boot" style="background-image:url('images/shoe.jpg');">
+        <span class="scatter-caption">Pink leather loafer — freshly resoled</span>
+      </div>
+      <div class="scatter-slot has-photo" data-image-slot="hero-hands" style="background-image:url('images/souren.jpg');background-position:center 38%;">
+        <span class="scatter-caption">Souren at the shop</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop scatter (absolute-positioned over right half) -->
+  <div class="hero-scatter" aria-hidden="true">
+    <div class="scatter-slot has-photo" data-image-slot="hero-boot" style="background-image:url('images/shoe.jpg');">
+      <span class="scatter-caption">Pink leather loafer — freshly resoled</span>
+    </div>
+
+    <div class="scatter-slot has-photo" data-image-slot="hero-tool" style="background-image:url('images/heel.jpg');">
+      <span class="scatter-caption">Crystal heel repair in progress</span>
+    </div>
+
+    <div class="scatter-slot has-photo" data-image-slot="hero-leather" style="background-image:url('images/bag.jpg');">
+      <span class="scatter-caption">Chanel bag — handle repair</span>
+    </div>
+
+    <div class="scatter-slot has-photo" data-image-slot="hero-hands" style="background-image:url('images/souren.jpg');background-position:center 38%;">
+      <span class="scatter-caption">Souren at the shop</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     2. FROM THE BENCH — corkboard gallery
+══════════════════════════════════════════ -->
+<section id="gallery">
+  <div style="max-width:960px;margin:0 auto;">
+    <h2 class="gallery-heading">From the Bench</h2>
+    <p class="gallery-sub">Twenty-four years on Murphy Ave.</p>
+
+    <div class="corkboard">
+
+      <div class="pin-photo has-photo" data-image-slot="bench-exterior" style="background-image:url('images/storefront.jpg');background-position:top center;">
+        <div class="pin-caption">165 S Murphy Ave — the shop</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-interior" style="background-image:url('images/machinery.jpg');">
+        <div class="pin-caption">The bench — cobbling machinery, insoles, supplies</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-souren" style="background-image:url('images/souren.jpg');background-position:center 38%;">
+        <div class="pin-caption">Souren</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-before" style="background-image:url('images/sole.jpg');">
+        <div class="pin-caption">Gucci loafer — before resole</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-after" style="background-image:url('images/fixed.jpg');">
+        <div class="pin-caption">Same loafer — new sole fitted</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-bag" style="background-image:url('images/LV.jpg');">
+        <div class="pin-caption">Louis Vuitton Speedy on the workbench</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-boot" style="background-image:url('images/heels.jpg');">
+        <div class="pin-caption">Louboutins — red sole work</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-products" style="background-image:url('images/accessories.jpg');">
+        <div class="pin-caption">Products &amp; luggage — insoles, polish, laces</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-shop-door" style="background-image:url('images/shop.jpg');">
+        <div class="pin-caption">The door — "Souren Master Shoe &amp; Luggage Repair"</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-belts" style="background-image:url('images/belts.jpg');">
+        <div class="pin-caption">Belts — LV damier pattern, ready for repair</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-buckle" style="background-image:url('images/buckle.jpg');">
+        <div class="pin-caption">Sandal buckle — before &amp; after</div>
+      </div>
+
+      <div class="pin-photo has-photo" data-image-slot="bench-moreheels" style="background-image:url('images/moreheels.jpg');">
+        <div class="pin-caption">Louboutins — red sole protection added</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     3. DROP-OFF SLIP — services as repair ticket
+══════════════════════════════════════════ -->
+<section id="services">
+  <div style="max-width:680px;margin:0 auto;">
+    <h2 class="stamp-heading" style="font-size:clamp(1.4rem,4vw,2.2rem);color:var(--cream);margin-bottom:0.4rem;">
+      Drop-Off Slip
+    </h2>
+    <p style="font-family:var(--font-body);font-size:0.9rem;color:rgba(245,237,224,0.45);margin-bottom:2.5rem;font-weight:300;">
+      Everything Souren works on. Bring it in, he'll tell you what it needs.
+    </p>
+  </div>
+
+  <div class="ticket-wrapper">
+    <!-- Torn top edge (CSS ::before) -->
+
+    <div class="ticket">
+      <div class="ticket-header">
+        <div class="ticket-shop-name">SOUREN MASTER SHOE REPAIR</div>
+        <div class="ticket-address">165 S Murphy Ave, Ste A · Sunnyvale, CA 94086 · (408) 992-0666</div>
+      </div>
+
+      <span class="ticket-form-label">REPAIR ORDER — DROP-OFF SERVICES</span>
+      <h3 class="ticket-title">What We Take In</h3>
+      <p class="ticket-intro">All leather. All repairs. Twenty-four years at this bench.</p>
+
+      <ul class="ticket-items">
+        <li>
+          <span class="check-box">✓</span>
+          <span class="item-label">Shoe &amp; Boot Repair
+            <span class="item-note"> — soles, heels, stitching, toe caps, stretching</span>
+          </span>
+        </li>
+        <li>
+          <span class="check-box">✓</span>
+          <span class="item-label">Birkenstock Repair
+            <span class="item-note"> — sole replacement, cork restoration, strap repair</span>
+          </span>
+        </li>
+        <li>
+          <span class="check-box">✓</span>
+          <span class="item-label">Luggage Repair
+            <span class="item-note"> — wheels, handles, frames, zippers · Authorized Heys repair center</span>
+          </span>
+        </li>
+        <li>
+          <span class="check-box">✓</span>
+          <span class="item-label">Handbag &amp; Purse Repair
+            <span class="item-note"> — straps, handles, hardware, stitching, lining</span>
+          </span>
+        </li>
+        <li>
+          <span class="check-box">✓</span>
+          <span class="item-label">Belt Repair &amp; Shortening
+            <span class="item-note"> — new holes, end trimming, buckle replacement</span>
+          </span>
+        </li>
+        <li>
+          <span class="check-box">✓</span>
+          <span class="item-label">Zipper Work
+            <span class="item-note"> — replacement on bags, boots, jackets, luggage</span>
+          </span>
+        </li>
+        <li>
+          <span class="check-box">✓</span>
+          <span class="item-label">Orthotic Advice &amp; Insoles
+            <span class="item-note"> — Spenco &amp; Pedaq insoles sold in-shop; overpronation guidance</span>
+          </span>
+        </li>
+        <li>
+          <span class="check-box">✓</span>
+          <span class="item-label">Shoe Care Products
+            <span class="item-note"> — polish, creams, laces, stain remover sold in-shop</span>
+          </span>
+        </li>
+        <li>
+          <span class="check-box">✓</span>
+          <span class="item-label">Rioni Italian Handbags
+            <span class="item-note"> — sold in-shop</span>
+          </span>
+        </li>
+      </ul>
+
+      <div class="ticket-footer-note">
+        No pricing listed here — Souren assesses each piece in person.<br>
+        He may find things you hadn't noticed. That's part of the job.<br>
+        <br>
+        <strong>NOTE:</strong> He's busy because he's good. Turnaround varies. Plan ahead.
+      </div>
+    </div>
+
+    <!-- Torn bottom edge (CSS ::after) -->
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     4. WHAT PEOPLE BRING HIM — claim-tag reviews
+══════════════════════════════════════════ -->
+<section id="reviews" class="leather-bg">
+  <div class="container">
+    <h2 class="reviews-heading">What People Bring Him</h2>
+    <p class="reviews-sub">4.5 stars · 135 reviews on Yelp</p>
+
+    <div class="tag-stack">
+
+      <!-- Review 1 -->
+      <div class="claim-tag" data-review="1">
+        <div class="tag-number">CLAIM #0041 · YELP REVIEW</div>
+        <div class="tag-stars" aria-label="5 stars">
+          <!-- 5 hand-stamp stars -->
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="tag-review">Brought in a Chanel bag with a broken handle — he fixed it in under an hour for $20, and pointed out two loose screws she hadn't even noticed. Left better than she brought it in.</p>
+        <div class="tag-item">Item: designer handbag — handle repair</div>
+        <div class="tag-reviewer">— Yelp reviewer (paraphrased)</div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="claim-tag" data-review="2">
+        <div class="tag-number">CLAIM #0078 · YELP REVIEW</div>
+        <div class="tag-stars" aria-label="5 stars">
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="tag-review">Briggs &amp; Riley suitcase got new wheels and a new zipper. Came back looking like new. He's not fast, but he's right — and that's why the wait is worth it.</p>
+        <div class="tag-item">Item: Briggs &amp; Riley luggage — wheels + zipper</div>
+        <div class="tag-reviewer">— Yelp reviewer (paraphrased)</div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="claim-tag" data-review="3">
+        <div class="tag-number">CLAIM #0103 · YELP REVIEW</div>
+        <div class="tag-stars" aria-label="5 stars">
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="tag-review">I was sure my old dress shoes were gone. Souren had them looking brand new again. He's been doing this for decades — you can tell.</p>
+        <div class="tag-item">Item: dress shoes — resoled + reconditioned</div>
+        <div class="tag-reviewer">— Yelp reviewer (paraphrased)</div>
+      </div>
+
+      <!-- Review 4 -->
+      <div class="claim-tag" data-review="4">
+        <div class="tag-number">CLAIM #0119 · YELP REVIEW</div>
+        <div class="tag-stars" aria-label="5 stars">
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="tag-review">He's very popular because he's very good. Be prepared to wait — weeks sometimes — but what comes back is worth every day of it. Brought him leather boots that needed new soles. Perfect.</p>
+        <div class="tag-item">Item: leather boots — sole replacement</div>
+        <div class="tag-reviewer">— Checkbook.org / Yelp (paraphrased)</div>
+      </div>
+
+      <!-- Review 5 -->
+      <div class="claim-tag" data-review="5">
+        <div class="tag-number">CLAIM #0057 · YELP REVIEW</div>
+        <div class="tag-stars" aria-label="5 stars">
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="tag-review">Birkenstocks that were falling apart. He rebuilt the soles and fixed the strap. I've had these for ten years and they'll go another ten now.</p>
+        <div class="tag-item">Item: Birkenstock sandals — full sole rebuild</div>
+        <div class="tag-reviewer">— Yelp reviewer (paraphrased)</div>
+      </div>
+
+      <!-- Review 6 -->
+      <div class="claim-tag" data-review="6">
+        <div class="tag-number">CLAIM #0092 · YELP REVIEW</div>
+        <div class="tag-stars" aria-label="5 stars">
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="tag-review">Broken zipper on a leather jacket I'd had for fifteen years. He replaced the whole zipper, matched the color. You'd never know it wasn't original.</p>
+        <div class="tag-item">Item: leather jacket — zipper replacement</div>
+        <div class="tag-reviewer">— Yelp reviewer (paraphrased)</div>
+      </div>
+
+      <!-- Review 7 -->
+      <div class="claim-tag" data-review="7">
+        <div class="tag-number">CLAIM #0128 · YELP REVIEW</div>
+        <div class="tag-stars" aria-label="5 stars">
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="tag-review">He came to the shop after 25 years of cobbling in Armenia. That kind of experience shows in the work. I've brought him three different pairs now and haven't been disappointed once.</p>
+        <div class="tag-item">Item: multiple shoes — various repairs</div>
+        <div class="tag-reviewer">— Yelp reviewer (paraphrased)</div>
+      </div>
+
+      <!-- Review 8 -->
+      <div class="claim-tag" data-review="8">
+        <div class="tag-number">CLAIM #0135 · YELP REVIEW</div>
+        <div class="tag-stars" aria-label="5 stars">
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="tag-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="tag-review">Hours are limited and he can be hard to reach — but once you get your item back, you understand why everyone keeps coming. My bag looked like it came off the shelf.</p>
+        <div class="tag-item">Item: leather handbag — strap + hardware</div>
+        <div class="tag-reviewer">— Yelp reviewer (paraphrased)</div>
+      </div>
+
+    </div><!-- /.tag-stack -->
+
+    <p class="yelp-note">
+      All reviews paraphrased from Yelp. Read originals at
+      <a href="#" onclick="return false;" aria-label="Link to Yelp page (to be added)">yelp.com/biz/souren-master-shoe-repair</a>
+      — 4.5 stars, 135 reviews.
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     5. THE SHOP — hours + location + payment
+══════════════════════════════════════════ -->
+<section id="shop">
+  <div class="shop-grid">
+
+    <!-- Left: Hours sign -->
+    <div>
+      <div class="shop-section-label">Hours</div>
+
+      <div class="hours-sign">
+        <div class="sign-title">SOUREN'S SHOP</div>
+
+        <div class="hours-row closed">
+          <span class="hours-day">Monday</span>
+          <span class="hours-time">CLOSED</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Tuesday</span>
+          <span class="hours-time">12:30 – 6:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Wednesday</span>
+          <span class="hours-time">12:30 – 6:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Thursday</span>
+          <span class="hours-time">12:30 – 6:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Friday</span>
+          <span class="hours-time">12:30 – 6:00 PM</span>
+        </div>
+        <div class="hours-row closed">
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time">CLOSED</span>
+        </div>
+        <div class="hours-row closed">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-time">CLOSED</span>
+        </div>
+
+        <div>
+          <div class="sign-open-badge">TUE – FRI · AFTER 12:30</div>
+        </div>
+      </div>
+
+      <p style="font-family:var(--font-mono);font-size:0.72rem;color:rgba(245,237,224,0.35);margin-top:1rem;max-width:300px;line-height:1.6;">
+        One craftsman. Limited hours by design, not by accident.
+        He recommends calling ahead before your first visit.
+      </p>
+    </div>
+
+    <!-- Right: Location + payment -->
+    <div class="location-block">
+      <div class="shop-section-label">Location</div>
+
+      <div class="location-address">
+        165 S Murphy Ave, Ste A<br>
+        Sunnyvale, CA 94086<br>
+        <br>
+        <a href="tel:+14089920666" style="color:var(--saddle);text-decoration:none;">(408) 992-0666</a><br>
+        Near Murphy Ave Station · Heritage District
+      </div>
+
+      <!--
+        MAP PLACEHOLDER
+        Replace this div with an <iframe> embed from Google Maps, or drop in a static map image.
+        data-image-slot="map-embed" — no layout changes needed when swapping in real map.
+      -->
+      <iframe
+        data-image-slot="map-embed"
+        src="https://maps.google.com/maps?q=165+S+Murphy+Ave+Ste+A+Sunnyvale+CA+94086&output=embed"
+        width="100%"
+        height="200"
+        style="border:0;display:block;filter:sepia(0.3) contrast(0.9);"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Souren Master Shoe Repair — 165 S Murphy Ave, Ste A, Sunnyvale, CA 94086">
+      </iframe>
+
+      <div class="shop-section-label" style="margin-top:1.5rem;">Payment</div>
+      <div class="payment-row">
+        <span class="payment-chip">Zelle</span>
+        <span class="payment-chip">Cash App</span>
+        <span class="payment-chip">Apple Pay</span>
+        <span class="payment-chip">Credit Cards</span>
+        <span class="payment-chip">Cash</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     6. FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <span class="footer-name">Souren Master Shoe Repair</span>
+      165 S Murphy Ave, Ste A<br>
+      Sunnyvale, CA 94086<br>
+      <a href="tel:+14089920666">(408) 992-0666</a>
+    </div>
+    <div>
+      <span style="display:block;font-family:var(--font-stamp);font-size:0.85rem;color:rgba(245,237,224,0.45);margin-bottom:0.4rem;">Hours</span>
+      Tue – Fri: 12:30 PM – 6:00 PM<br>
+      Mon, Sat, Sun: Closed
+    </div>
+    <div>
+      <span style="display:block;font-family:var(--font-stamp);font-size:0.85rem;color:rgba(245,237,224,0.45);margin-bottom:0.4rem;">Authorized</span>
+      Heys Luggage Repair Center<br>
+      Est. 2002 · 24 years in Sunnyvale
+    </div>
+  </div>
+
+  <hr class="footer-divider">
+
+  <div class="footer-small" style="max-width:960px;margin:0 auto;">
+    Souren Master Shoe &amp; Luggage Repair · Sunnyvale Heritage District ·
+    All reviews paraphrased from Yelp (4.5★, 135 reviews) — no pricing listed; ask in shop.
+  </div>
+</footer>
+
+<script>
+  // Gallery settle-on-scroll: photos drop onto the corkboard as you scroll in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        // Stagger each photo by its position in the corkboard
+        const delay = Array.from(el.parentElement.children).indexOf(el) * 80;
+        setTimeout(() => el.classList.add('settled'), delay);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.pin-photo').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
